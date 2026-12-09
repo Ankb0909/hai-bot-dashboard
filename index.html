@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c1017">
+<meta name="theme-color" content="#ffffff">
 <title>HAI Task Bot</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232563eb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c3aed%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url(%23f)%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2234%22%20r%3D%2215%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M23%2034.5l5%205%209.5-10%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2247.5%22%20cy%3D%2216.5%22%20r%3D%226%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#0c1017; --bg2:#0f1520; --panel:#131a26; --panel2:#182131; --line:#243044; --line2:#2d3a52;
-  --fg:#f2f5fa; --fg2:#b4bdcc; --dim:#8892a3; --faint:#5f6a7d;
-  --blue:#3987e5; --blue-soft:#5598e7; --blue-track:#0d366b; --aqua:#199e70; --violet:#9085e9;
-  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  color-scheme:light;
+  --bg:#f6f8fb; --bg2:#f8fafc; --panel:#ffffff; --panel2:#f1f5f9; --line:#e5e9f0; --line2:#d6dde8;
+  --fg:#0f172a; --fg2:#334155; --dim:#64748b; --faint:#94a3b8;
+  --blue:#2563eb; --blue-soft:#2563eb; --blue-track:#dbe5fb; --aqua:#0f9f6e; --violet:#7c3aed;
+  --good:#16a34a; --warn:#b45309; --serious:#ea580c; --crit:#dc2626;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.05);
   --r:16px; --r2:12px;
   --font:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -22,8 +24,8 @@
 html{background:var(--bg)}
 body{margin:0;color:var(--fg);font:14.5px/1.55 var(--font);padding:18px 16px 56px;-webkit-font-smoothing:antialiased;
   background:
-    radial-gradient(1200px 500px at 10% -10%,rgba(57,135,229,.16),transparent 60%),
-    radial-gradient(900px 400px at 100% 0%,rgba(144,133,233,.12),transparent 55%),
+    radial-gradient(1200px 500px at 10% -10%,rgba(37,99,235,.07),transparent 60%),
+    radial-gradient(900px 400px at 100% 0%,rgba(124,58,237,.06),transparent 55%),
     var(--bg)}
 .wrap{max-width:1180px;margin:0 auto}
 h1{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.2}
@@ -37,49 +39,49 @@ a:hover{text-decoration:underline}
 /* header */
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:11px;margin-right:6px}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));
-  box-shadow:0 6px 18px rgba(57,135,229,.35);position:relative;flex:none}
-.mark::after{content:"";position:absolute;inset:9px;border-radius:5px;border:2px solid rgba(255,255,255,.85);border-right-color:transparent;transform:rotate(-45deg)}
+.mark{display:block;width:38px;height:38px;flex:none;border-radius:11px;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+.mark svg,.gate-logo svg{display:block}
+.gate-logo{margin-bottom:14px}
 .brand .tag{font-size:11.5px;color:var(--dim);margin-top:1px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
-  background:var(--panel);border:1px solid var(--line);color:var(--fg2);line-height:1.2}
+  box-shadow:0 1px 2px rgba(15,23,42,.05);background:var(--panel);border:1px solid var(--line);color:var(--fg2);line-height:1.2}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
 .pill.live .dot{background:var(--good);box-shadow:0 0 0 3px rgba(12,163,12,.2);animation:pulse 2s ease-in-out infinite}
 .pill.warn .dot{background:var(--warn)} .pill.dead .dot{background:var(--crit)}
-.pill.live{color:#7fe07f} .pill.warn{color:var(--warn)} .pill.dead{color:#f08080}
+.pill.live{color:#15803d} .pill.warn{color:var(--warn)} .pill.dead{color:#dc2626}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(12,163,12,0)}}
 .spacer{flex:1}
 button.power{cursor:pointer;font-family:var(--font);letter-spacing:.02em;transition:background .15s,border-color .15s,color .15s}
-button.power[data-state="on"]{color:#7fe07f;border-color:rgba(12,163,12,.45)}
-button.power[data-state="off"]{color:var(--warn);border-color:rgba(250,178,25,.5);background:rgba(250,178,25,.1)}
+button.power[data-state="on"]{color:#15803d;border-color:rgba(12,163,12,.45)}
+button.power[data-state="off"]{color:var(--warn);border-color:rgba(217,119,6,.45);background:rgba(250,178,25,.12)}
 button.power:disabled{opacity:.5;cursor:wait}
-button.power:hover:not(:disabled){background:rgba(255,255,255,.06)}
+button.power:hover:not(:disabled){background:rgba(15,23,42,.04)}
 .pill.link{color:var(--blue-soft)} .pill.link .arr{transition:transform .15s} .pill.link:hover .arr{transform:translateX(2px)}
 .meta{font-size:12px;color:var(--faint)}
 
 /* banners */
 .banner{padding:12px 15px;border-radius:var(--r2);margin-bottom:12px;font-size:13.5px;border:1px solid;display:flex;gap:10px;align-items:flex-start}
 .banner .ico{flex:none;font-size:15px;line-height:1.4}
-.banner.err{background:rgba(208,59,59,.1);border-color:rgba(208,59,59,.4);color:#ffb3b3}
-.banner.warn{background:rgba(250,178,25,.09);border-color:rgba(250,178,25,.38);color:#ffd88a}
-.banner.info{background:rgba(57,135,229,.1);border-color:rgba(57,135,229,.35);color:#bcd6f7}
+.banner.err{background:rgba(208,59,59,.1);border-color:rgba(208,59,59,.4);color:#b91c1c}
+.banner.warn{background:rgba(250,178,25,.09);border-color:rgba(250,178,25,.38);color:#92400e}
+.banner.info{background:rgba(57,135,229,.1);border-color:rgba(57,135,229,.35);color:#1e40af}
 .banner b{font-weight:600;color:var(--fg)}
 
 /* hero + kpi row */
 .hero{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:14px}
 @media(min-width:820px){.hero{grid-template-columns:minmax(260px,1.15fr) 2fr}}
-.hero-main{background:linear-gradient(160deg,rgba(57,135,229,.18),rgba(144,133,233,.08) 60%,transparent),var(--panel);
+.hero-main{background:linear-gradient(160deg,rgba(37,99,235,.10),rgba(124,58,237,.05) 60%,transparent),var(--panel);box-shadow:var(--shadow);
   border:1px solid var(--line2);border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden;
   display:flex;flex-direction:column;justify-content:center;min-height:150px}
 .hero-main::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(57,135,229,.25),transparent)}
+  background:radial-gradient(closest-side,rgba(37,99,235,.12),transparent)}
 .hero-main .k{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
 .hero-v{font-size:54px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:6px 0 4px;color:var(--fg)}
 .hero-v.small{font-size:34px}
 .hero-main .sub{font-size:12.5px;color:var(--fg2)}
 .hero-main .sub b{color:var(--fg);font-weight:600}
 .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden;min-height:96px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;position:relative;overflow:hidden;min-height:96px}
 .stat::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--faint)}
 .stat.good::before{background:var(--good)} .stat.warn::before{background:var(--warn)}
 .stat.crit::before{background:var(--crit)} .stat.blue::before{background:var(--blue)}
@@ -93,7 +95,7 @@ button.power:hover:not(:disabled){background:rgba(255,255,255,.06)}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:900px){.grid.two{grid-template-columns:1fr 1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;
-  box-shadow:0 1px 0 rgba(255,255,255,.02) inset}
+  box-shadow:var(--shadow)}
 .card.slim{padding:16px 18px}
 
 /* definition list */
@@ -101,11 +103,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;font-size:1
 dt{color:var(--dim)} dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--fg2)}
 dd b{color:var(--fg);font-weight:600}
 .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.6}
-.tag.on{background:rgba(12,163,12,.16);color:#7fe07f}
+.tag.on{background:rgba(12,163,12,.16);color:#15803d}
 .tag.off{background:rgba(136,146,163,.16);color:var(--fg2)}
 .tag.dry{background:rgba(250,178,25,.16);color:var(--warn)}
 .tag.fix{background:rgba(250,178,25,.16);color:var(--warn)}
-.ok{color:#7fe07f} .warn{color:var(--warn)} .err{color:#f08080} .muted{color:var(--faint)}
+.ok{color:#15803d} .warn{color:var(--warn)} .err{color:#dc2626} .muted{color:var(--faint)}
 
 /* meter */
 .meter{margin-top:10px}
@@ -120,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:
 th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:0 10px 9px 0}
 td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--fg2)}
 td a{color:var(--blue-soft)}
-tr:hover td{background:rgba(255,255,255,.02)}
+tr:hover td{background:rgba(15,23,42,.025)}
 th:last-child,td:last-child{text-align:right;padding-right:0}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
@@ -130,13 +132,13 @@ th:last-child,td:last-child{text-align:right;padding-right:0}
 .copy{flex:none;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--dim);
   border-radius:6px;padding:1px 6px;font-size:10.5px;font-family:var(--font);line-height:1.6;transition:all .12s}
 .copy:hover{color:var(--fg);border-color:var(--line2);background:var(--bg2)}
-.copy.done{color:#7fe07f;border-color:rgba(12,163,12,.45)}
+.copy.done{color:#15803d;border-color:rgba(12,163,12,.45)}
 .sub-id{font-size:10.5px;color:var(--faint);margin-top:2px;word-break:break-all}
 
 /* claims by day: single-series bar list */
 .bars{display:flex;flex-direction:column;gap:8px}
 .bar{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:10px;font-size:12px;padding:2px 4px;border-radius:6px}
-.bar:hover{background:rgba(255,255,255,.03)}
+.bar:hover{background:rgba(15,23,42,.04)}
 .bar .d{color:var(--dim)}
 .bar .t{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
 .bar .t i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0;min-width:2px}
@@ -149,21 +151,21 @@ th:last-child,td:last-child{text-align:right;padding-right:0}
 .logbar label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim);cursor:pointer}
 .log{max-height:460px;overflow:auto;border-radius:var(--r2);background:var(--bg2);border:1px solid var(--line);padding:10px;font-size:12px;line-height:1.6;-webkit-overflow-scrolling:touch}
 .line{display:flex;gap:10px;padding:2px 6px;border-radius:5px;white-space:pre-wrap;word-break:break-word}
-.line:hover{background:rgba(255,255,255,.035)}
+.line:hover{background:rgba(15,23,42,.04)}
 .line time{color:var(--faint);flex:none;font-variant-numeric:tabular-nums;font-size:11.5px}
 .line .m{flex:1;min-width:0;color:var(--fg2)}
-.k-claim .m{color:#7fe07f} .k-error .m{color:#f08080}
+.k-claim .m{color:#15803d} .k-error .m{color:#dc2626}
 .k-ratelimit .m{color:var(--warn)} .k-held .m{color:var(--warn)}
 .k-blocked .m{color:var(--violet)} .k-lifecycle .m{color:var(--blue-soft)}
-.k-notify .m{color:#5fd3c6} .k-poll .m{color:var(--faint)}
+.k-notify .m{color:#0f766e} .k-poll .m{color:var(--faint)}
 
 .empty{color:var(--faint);font-size:13px;padding:14px 0;text-align:center}
 footer{margin-top:22px;font-size:11.5px;color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}
 
 /* static-mode gate */
-#gate{position:fixed;inset:0;display:none;place-items:center;background:rgba(12,16,23,.92);z-index:50;padding:16px}
+#gate{position:fixed;inset:0;display:none;place-items:center;background:rgba(246,248,251,.94);z-index:50;padding:16px}
 #gate.show{display:grid}
-#gate form{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:26px;width:min(360px,94vw)}
+#gate form{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 20px 50px rgba(15,23,42,.12);padding:26px;width:min(360px,94vw)}
 #gate h1{margin-bottom:4px}
 #gate p{margin:0 0 16px;color:var(--dim);font-size:13px}
 #gate input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font-size:15px;font-family:var(--font)}
@@ -174,7 +176,7 @@ footer{margin-top:22px;font-size:11.5px;color:var(--faint);text-align:center;fon
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><span class="mark"></span><div><h1>HAI Task Bot</h1><div class="tag" id="brandTag">watching the portal</div></div></div>
+    <div class="brand"><span class="mark"><svg class="logo-svg" width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="HAI Task Bot logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="haiLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#haiLogoGrad)"/><circle cx="30" cy="34" r="15" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M23 34.5l5 5 9.5-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47.5" cy="16.5" r="6" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/></svg></span><div><h1>HAI Task Bot</h1><div class="tag" id="brandTag">watching the portal</div></div></div>
     <span id="pill" class="pill"><span class="dot"></span><span id="pilltxt">connecting</span></span>
     <button id="powerBtn" class="pill power" type="button">&#9211; <span id="powerTxt">&hellip;</span></button>
     <a id="prsLink" href="/prs" class="pill link">PR pipelines <span class="arr">&rarr;</span></a>
@@ -246,6 +248,7 @@ footer{margin-top:22px;font-size:11.5px;color:var(--faint);text-align:center;fon
 
 <div id="gate">
   <form id="gateForm">
+    <div class="gate-logo"><svg class="logo-svg" width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="HAI Task Bot logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="haiGateGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#haiGateGrad)"/><circle cx="30" cy="34" r="15" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M23 34.5l5 5 9.5-10" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47.5" cy="16.5" r="6" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/></svg></div>
     <h1>HAI Task Bot</h1>
     <p id="gateHint">Enter the dashboard access token from your Telegram link.</p>
     <input id="gateTok" type="password" placeholder="Access token" autocomplete="current-password" autofocus>
