@@ -498,7 +498,21 @@ async function tick(){
 
   // KPI tiles
   const availNow = proj.tasksListed || 0;
+  // The current claim rule of the portal, shown for reference only. Nothing reads
+  // this to gate a claim: the rule changes often, so the bot keeps trying and
+  // the portal decides. Edit CLAIM_RULE when the rule changes.
+  const CLAIM_RULE = { count: 1, hours: 24 };
+  const lastClaimAt = claims.last ? Date.parse(claims.last) : NaN;
+  const nextClaimAt = isNaN(lastClaimAt) ? NaN : lastClaimAt + CLAIM_RULE.hours * 3600 * 1000;
+  const ruleWait = isNaN(nextClaimAt) ? 0 : nextClaimAt - d.now;
+  const ruleCard = ['Claim rule \u00B7 ' + CLAIM_RULE.count + ' per ' + CLAIM_RULE.hours + 'h',
+    ruleWait > 0 ? durStr(ruleWait) + '<small>to go</small>' : 'Ready',
+    (isNaN(lastClaimAt) ? 'no claim recorded yet' : 'last ' + fmtTime(lastClaimAt) +
+      (ruleWait > 0 ? '<br>next ' + fmtTime(nextClaimAt) : '<br>' + agoStr(Math.round((d.now - lastClaimAt)/1000)))) +
+      '<br><span class="muted">info only \u00B7 does not block claiming</span>',
+    ruleWait > 0 ? 'warn' : 'good'];
   const stats = [
+    ruleCard,
     ['Available now', availNow ? String(availNow) : 'None',
       availNow ? 'claimable on ' + esc(proj.name||'') : 'last seen ' + agoStr(av.lastAvailableAgoSec), availNow ? 'good' : ''],
     ['Claimed \u00B7 24h', (cw.used ?? '\u2014') + (cw.cap ? '<small>of ' + cw.cap + '</small>' : ''),
